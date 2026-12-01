@@ -391,11 +391,13 @@ public class GestorRespawn : MonoBehaviour
             if (l == null || l.reforcos == null) continue;
             Enemy liderEnemy = l.GetComponent<Enemy>();
             if (liderEnemy == null || liderEnemy.Morto) continue;
+            l.Repor();
             foreach (Enemy r in l.reforcos)
             {
                 if (r == null) continue;
                 if (r.Morto) r.Reviver();
                 else if (!r.gameObject.activeSelf) continue;   // ainda à espera: fica como está
+                r.Esquecer();   // senão voltavam em combate, com o medidor cheio
                 r.VoltarAoPosto();
                 r.gameObject.SetActive(false);
             }

@@ -21505,7 +21505,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9115576201424968330, guid: 6d53038d59b61504691411f64bcfc3b3, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 16.05
+      value: 16.5
       objectReference: {fileID: 0}
     - target: {fileID: 9115576201424968330, guid: 6d53038d59b61504691411f64bcfc3b3, type: 3}
       propertyPath: m_LocalRotation.w
@@ -22488,7 +22488,7 @@ MonoBehaviour:
   id: modulos
   condicao: 0
   lider: {fileID: 0}
-  desbloquearModulo: 14
+  desbloquearModulo: 17
   paginas:
   - titulo: O fato
     texto: "Liga e desliga os m\xF3dulos com [1] a [5]. Ligados gastam energia (a
@@ -74991,7 +74991,7 @@ Transform:
   m_GameObject: {fileID: 1558464665}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 34.4, y: 1, z: -319.6}
+  m_LocalPosition: {x: 33, y: 1, z: -319.6}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -75030,7 +75030,8 @@ MonoBehaviour:
       faz barulho.\r\n[2] Blindagem: levas metade do dano.\r\n[3] Precis\xE3o: o
       [Bot\xE3o direito] faz zoom.\r\n[4] Visor t\xE9rmico: v\xEAs os inimigos a
       vermelho, mesmo no escuro, mas n\xE3o atrav\xE9s das paredes.\r\n[5] Velocidade:
-      corres ao dobro."
+      corres ao dobro.\r\n\r\nCair de mais de 4 m tira vida: 10 por cada metro a
+      mais. Com a blindagem ligada, tira metade."
     imagem: {fileID: 0}
     video: {fileID: 0}
     titulo2: 
@@ -75057,7 +75058,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 40, y: 4, z: 6}
+  m_Size: {x: 750, y: 4, z: 6}
   m_Center: {x: 0, y: 1, z: 0}
 --- !u!1001 &1559349493
 PrefabInstance:
@@ -101423,7 +101424,7 @@ Transform:
   m_GameObject: {fileID: 2052720978}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 36, y: 1, z: -335.6}
+  m_LocalPosition: {x: 33, y: 1, z: -335.6}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -101455,7 +101456,7 @@ MonoBehaviour:
     titulo2: 'Direita: minas e guaritas'
     texto2: "As minas s\xE3o invis\xEDveis: s\xF3 o visor t\xE9rmico as mostra. Se
       entrares no cone vermelho de uma c\xE2mara, saem soldados da guarita. Nas torres
-      de vigia, [Espa\xE7o] sobe e [E] usa os bin\xF3culos."
+      de vigia, [W] sobe, [S] desce e [E] usa os bin\xF3culos."
     imagem2: {fileID: 0}
     video2: {fileID: 32900000, guid: 1e509643ab1fb7b4e8334c383b8887b9, type: 3}
   - titulo: Drones
@@ -101487,7 +101488,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 40, y: 4, z: 6}
+  m_Size: {x: 750, y: 4, z: 6}
   m_Center: {x: 0, y: 1, z: 0}
 --- !u!1 &2053456086
 GameObject:

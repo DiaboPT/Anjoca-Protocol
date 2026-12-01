@@ -18,8 +18,8 @@ public class Lider : MonoBehaviour
    // soldados que entram quando o líder leva o primeiro tiro.
    // ficam desligados na cena (sem o visto no topo do Inspector) até serem chamados
    public Enemy[] reforcos;
-   // metros somados ao Vision Radius dos reforços, para virem direitos ao jogador.
-   // quando te perdem de vista, voltam ao Vision Radius do Inspector
+   // tem de ser maior que 0 para os reforços virem atrás de ti. Já não soma visão:
+   // ficam a saber onde estavas no momento do tiro e vêm a correr para lá
    public float bonusVisaoReforcos = 30f;
    // voz do líder a chamar os reforços (opcional)
    public AudioClip vozReforcos;
@@ -63,20 +63,31 @@ public class Lider : MonoBehaviour
    private void ChamarReforcos()
    {
       reforcosChamados = true;
+      bool algumNovo = false;
 
       foreach (Enemy soldado in reforcos)
       {
          // o != null salta os que já foram apagados da cena; os mortos (escondidos pelo respawn) também não voltam
          if (soldado == null || soldado.Morto) continue;
 
+         // estava à espera: é a primeira vez que entra (desde o início ou desde o último respawn)
+         if (!soldado.gameObject.activeSelf) algumNovo = true;
+
          // liga o soldado: da primeira vez o Awake do Enemy corre agora; depois já está ligado e não faz nada
          soldado.gameObject.SetActive(true);
-         // mais visão só até te perder de vista. É o Enemy que tira o bónus,
-         // por isso funciona mesmo que o líder já tenha morrido
+         // fica a saber onde estás agora e vem a correr para lá
          soldado.BonusReforco(bonusVisaoReforcos);
       }
 
-      if (vozReforcos != null && enemy.audioSource != null)
+      // a voz só toca quando entra alguém novo (senão repetia a cada vez que o líder te perde de vista)
+      if (algumNovo && vozReforcos != null && enemy.audioSource != null)
          enemy.audioSource.PlayOneShot(vozReforcos);
+   }
+   
+   // chamado pelo GestorRespawn quando o jogador renasce: o próximo tiro volta a chamar os reforços
+   public void Repor()
+   {
+      reforcosChamados = false;
+      liderViaJogador = false;
    }
 }
