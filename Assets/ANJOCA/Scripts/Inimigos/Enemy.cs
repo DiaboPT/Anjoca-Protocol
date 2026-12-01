@@ -211,6 +211,16 @@ public class Enemy : MonoBehaviour, IOuvinte
    private Vector3 posicaoInicial;
    private Quaternion rotacaoInicial;
 
+   // ---------- Respawn do jogador (GestorRespawn) ----------
+   // momento (Time.time) em que morreu; -1 = está vivo. O GestorRespawn usa-o para saber
+   // quem morreu depois de o jogador passar um checkpoint (esses voltam à vida quando ele renasce lá)
+   public float MomentoMorte { get; private set; } = -1f;
+   public bool Morto => MomentoMorte >= 0f;
+   // valores do Inspector, para repor quando volta à vida
+   private float enemySpeedInicial;
+   private float visionRadiusInicial;
+   private float shootingRadiusInicial;
+
    // uma ZonaAlerta destes soldados tem o jogador lá dentro (0 = não). O medidor sobe mais depressa
    private float bonusZona = 0f;
    public bool NaZonaAlerta => bonusZona > 0f;
@@ -311,6 +321,10 @@ public class Enemy : MonoBehaviour, IOuvinte
       presentHealth = enemyHealth;
       balasRestantes = balasCarregador;
       carregadoresRestantes = carregadores - 1;
+      // guardados para o Reviver()
+      enemySpeedInicial = enemySpeed;
+      visionRadiusInicial = visionRadius;
+      shootingRadiusInicial = shootingRadius;
       // healthBar.GiveFullHealthBar(enemyHealth);
       playerBody = GameObject.Find("Player").transform;
       enemyAgent =  GetComponent<NavMeshAgent>();
@@ -1081,6 +1095,90 @@ public class Enemy : MonoBehaviour, IOuvinte
       if (estado != EstadoInimigo.Combate) EntrarPerseguir(false);
    }
 
+   // ---------- Respawn do jogador (chamadas do GestorRespawn) ----------
+
+   // o jogador renasceu: esquece-o e volta à patrulha (ou ao posto), como se nunca o tivesse visto.
+   // Os mortos ficam mortos
+   public void Esquecer()
+   {
+      if (presentHealth <= 0) return;
+
+      if (percecao != null) percecao.Esquecer();
+      estado = EstadoInimigo.Calmo;
+      aInvestigar = false;
+      playerInVisionRadius = false;
+      playerInShootingRadius = false;
+
+      // apaga as pistas, a procura, a vigia e o combate
+      contactoUsado = -1f;
+      prioridadeInvestigar = 0;
+      fimInvestigar = -1f;
+      fimVigiar = 0f;
+      fimAlerta = 0f;
+      fimVirarRuido = -10f;
+      ultimoMomentoCombate = -100f;
+      primeiroTiro = false;
+      aFlanquear = false;
+      aEsperarVez = false;
+      aParar = false;
+      candidatos.Clear();
+      LibertarVez();
+
+      // obriga o Guard() a calcular logo o caminho de volta
+      destinoAtual = new Vector3(float.MaxValue, 0f, 0f);
+      proximoCaminho = 0f;
+   }
+
+   // põe-no já no sítio onde estava no início do nível, virado como estava. Quem tem rota recomeça-a do 1.º Walk Point
+   public void VoltarAoPosto()
+   {
+      if (presentHealth <= 0) return;
+
+      currentEnemyPosition = 0;
+      enemyAgent.enabled = true;
+      if (!enemyAgent.Warp(posicaoInicial)) transform.position = posicaoInicial;
+      transform.rotation = rotacaoInicial;
+      destinoAtual = new Vector3(float.MaxValue, 0f, 0f);
+      proximoCaminho = 0f;
+   }
+
+   // volta à vida no posto, com a vida e a munição cheias (o jogador renasceu num checkpoint
+   // e este soldado tinha morrido depois disso)
+   public void Reviver()
+   {
+      CancelInvoke();          // o EsconderCorpo e os tiros ou o recarregar que estivessem marcados
+      StopAllCoroutines();     // o Cair() dos soldados sem modelo 3D
+
+      MomentoMorte = -1f;
+      presentHealth = enemyHealth;
+      enemySpeed = enemySpeedInicial;
+      visionRadius = visionRadiusInicial;
+      shootingRadius = shootingRadiusInicial;
+      balasRestantes = balasCarregador;
+      carregadoresRestantes = carregadores - 1;
+      aRecarregar = false;
+      previouslyShoot = false;
+      atordoadoAte = 0f;
+      if (linhaTiro != null) linhaTiro.enabled = false;
+      if (luzDisparo != null) luzDisparo.enabled = false;
+
+      // liga-o, se o corpo já estava escondido. Com a vida cheia, o OnEnable volta a pô-lo a ouvir
+      if (!gameObject.activeSelf) gameObject.SetActive(true);
+      else Ruido.Registar(this);
+
+      // animação de volta ao início (de pé), e o modelo virado para a frente
+      if (anim != null)
+      {
+         anim.Rebind();
+         anim.Update(0f);
+         if (anim.isHuman) anim.transform.localRotation = rotacaoModeloInicial;
+      }
+      rodaCorpo = 0f;
+
+      VoltarAoPosto();
+      Esquecer();
+   }
+
    // chamada pela PortaExplosivos quando a porta principal rebenta (e, mais tarde, pelos ruídos)
    // ponto: onde ir ver; segundos: quanto tempo fica à procura; bonusVisao: já não é usado (fica para a porta compilar)
    public void Investigar(Vector3 ponto, float segundos, float bonusVisao)
@@ -1508,6 +1606,9 @@ public class Enemy : MonoBehaviour, IOuvinte
 
    private void enemyDie(bool naCabeca = false)
    {
+      // o GestorRespawn usa isto para saber se morreu antes ou depois do último checkpoint
+      MomentoMorte = Time.time;
+
       // desliga o NavMesh Agent, senão ele mantém o soldado de pé
       enemyAgent.enabled = false;
 
@@ -1541,7 +1642,16 @@ public class Enemy : MonoBehaviour, IOuvinte
       playerInShootingRadius =  false;
       aInvestigar = false;
 
-      Object.Destroy(gameObject, 5.0f);
+      // com o GestorRespawn na cena, o corpo só se esconde: pode voltar à vida quando o jogador renasce num checkpoint.
+      // Sem ele, é apagado como antes
+      if (GestorRespawn.Instancia != null) Invoke(nameof(EsconderCorpo), 5f);
+      else Object.Destroy(gameObject, 5.0f);
+   }
+
+   // 5 s depois de morrer (com o GestorRespawn): o corpo desaparece, mas o objeto fica na cena, desligado
+   private void EsconderCorpo()
+   {
+      gameObject.SetActive(false);
    }
 
    // tomba o soldado para trás e assenta-o no chão

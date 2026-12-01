@@ -39,13 +39,17 @@ public class LargarMunicao : MonoBehaviour
 
     private void Update()
     {
-        if (jaLargou || soldado == null) return;
+        if (soldado == null) return;
 
         if (soldado.presentHealth > 0f)
         {
             vistoVivo = true;
+            // RESPAWN: voltou à vida (Enemy.Reviver): se voltar a morrer, larga outra vez
+            jaLargou = false;
             return;
         }
+
+        if (jaLargou) return;
 
         // ainda não o vimos vivo: espera pelo frame seguinte
         if (!vistoVivo) return;

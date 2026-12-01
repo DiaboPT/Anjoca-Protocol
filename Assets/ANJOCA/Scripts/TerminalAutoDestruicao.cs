@@ -22,12 +22,18 @@ public class TerminalAutodestruicao : MonoBehaviour
     public TextMeshProUGUI textoTimer;        // texto no Canvas para o aviso e a contagem
     public TextMeshProUGUI textoResultado;    // texto grande no meio do ecrã: ganhaste / perdeste
 
+    [Header("Respawn")]
+    [Tooltip("Ligado (e com o GestorRespawn na cena): morrer durante a contagem não acaba o jogo. A contagem pára e volta ao início quando o jogador renasce")]
+    public bool recomecarAoRenascer = true;
+
     InventarioPlayer inventario;              // o do jogador, só enquanto está dentro da zona
     bool ativado = false;
     bool terminado = false;                   // passa a verdadeiro quando já se ganhou ou perdeu
+    bool emPausa = false;                     // o jogador morreu na contagem e ainda não renasceu
     float tempoRestante;
     
     public bool Ativado => ativado;   // o minimapa lê isto para saber se a contagem já começou
+    public bool Terminado => terminado;   // o GestorRespawn lê isto: depois do fim, já não se renasce
 
     void Start()
     {
@@ -39,7 +45,7 @@ public class TerminalAutodestruicao : MonoBehaviour
     {
         if (!ativado)
             VerificarAtivacao();
-        else
+        else if (!emPausa)
             Contagem();
     }
 
@@ -129,10 +135,27 @@ public class TerminalAutodestruicao : MonoBehaviour
     {
         if (!ativado || terminado) return;   // só conta durante a contagem
 
+        // com respawn: a contagem pára e o texto desaparece até o jogador renascer
+        if (recomecarAoRenascer && GestorRespawn.Instancia != null)
+        {
+            emPausa = true;
+            if (textoTimer != null) textoTimer.text = "";
+            return;
+        }
+
         terminado = true;
         enabled = false;                     // desliga o Update: a contagem pára
         if (textoTimer != null) textoTimer.text = "";
         MostrarResultado("SINAL PERDIDO\nPerdeste");
+    }
+
+    // chamado pelo GestorRespawn quando o jogador renasce durante a fuga: a contagem volta ao início
+    public void RecomecarContagem()
+    {
+        if (!ativado || terminado) return;
+        tempoRestante = tempoContagem;
+        emPausa = false;
+        Debug.Log("Autodestruição: a contagem recomeça (" + tempoContagem + " s)");
     }
 
     void MostrarResultado(string mensagem)

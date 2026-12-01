@@ -66,8 +66,8 @@ public class Lider : MonoBehaviour
 
       foreach (Enemy soldado in reforcos)
       {
-         // o != null salta os que já foram apagados da cena
-         if (soldado == null) continue;
+         // o != null salta os que já foram apagados da cena; os mortos (escondidos pelo respawn) também não voltam
+         if (soldado == null || soldado.Morto) continue;
 
          // liga o soldado: da primeira vez o Awake do Enemy corre agora; depois já está ligado e não faz nada
          soldado.gameObject.SetActive(true);

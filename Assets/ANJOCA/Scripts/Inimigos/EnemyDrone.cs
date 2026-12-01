@@ -149,9 +149,27 @@ public class EnemyDrone : MonoBehaviour
    // raios do Inspector, para repor quando volta ao posto ou à patrulha
    private float visionRadiusInicial;
    private float shootingRadiusInicial;
+
+   // ---------- Respawn do jogador (GestorRespawn) ----------
+   // momento (Time.time) em que foi abatido; -1 = está a voar. O GestorRespawn usa-o para saber
+   // quem morreu depois de o jogador passar um checkpoint (esses voltam quando ele renasce lá)
+   public float MomentoMorte { get; private set; } = -1f;
+   public bool Morto => MomentoMorte >= 0f;
+   // como estava no Inspector, para repor quando volta
+   private float enemySpeedInicial;
+   private Collider colisor;
+   private bool colisorEraTrigger;
+   private bool tinhaRigidbody;
+   private bool rbCinematicoInicial;
+   private bool rbGravidadeInicial;
+   private readonly List<Renderer> malhas = new List<Renderer>();
+   private readonly List<Material[]> materiaisIniciais = new List<Material[]>();
    
    // metros extra de visão dados por uma ZonaAlerta (0 = nenhum)
    private float bonusZona = 0f;
+
+   // RESPAWN: para saber se o jogador está morto
+   private PlayerStats statsJogador;
    
    // material que o inimigo passa a usar quando morre
    public Material materialMorto;
@@ -190,6 +208,7 @@ public class EnemyDrone : MonoBehaviour
       presentHealth = enemyHealth;
       // healthBar.GiveFullHealthBar(enemyHealth);
       playerBody = GameObject.Find("Player").transform;
+      statsJogador = playerBody.GetComponent<PlayerStats>();   // RESPAWN
       // enemyAgent =  GetComponent<NavMeshAgent>();
 
       // num prefab não dá para guardar objetos da cena: se o Look Point vier vazio, vai buscar o "Look" do Player
@@ -201,6 +220,24 @@ public class EnemyDrone : MonoBehaviour
       
       visionRadiusInicial = visionRadius;
       shootingRadiusInicial = shootingRadius;
+
+      // guardados para o Reviver(): ao morrer, o drone muda de material, passa a sólido e ganha gravidade
+      enemySpeedInicial = enemySpeed;
+      colisor = GetComponent<Collider>();
+      if (colisor != null) colisorEraTrigger = colisor.isTrigger;
+      Rigidbody rbInicial = GetComponent<Rigidbody>();
+      tinhaRigidbody = rbInicial != null;
+      if (tinhaRigidbody)
+      {
+         rbCinematicoInicial = rbInicial.isKinematic;
+         rbGravidadeInicial = rbInicial.useGravity;
+      }
+      foreach (Renderer malha in GetComponentsInChildren<Renderer>(true))
+      {
+         if (malha is LineRenderer || malha is ParticleSystemRenderer) continue;
+         malhas.Add(malha);
+         materiaisIniciais.Add(malha.sharedMaterials);
+      }
       
       // a linha começa escondida
       if (linhaTiro != null) linhaTiro.enabled = false;
@@ -263,8 +300,11 @@ public class EnemyDrone : MonoBehaviour
       // morto não faz mais nada
       if (presentHealth <= 0) return;
       
-      playerInVisionRadius = Physics.CheckSphere(transform.position, visionRadius, playerLayer);
-      playerInShootingRadius = Physics.CheckSphere(transform.position, shootingRadius, playerLayer);
+      // RESPAWN: com o jogador morto (caído, à espera de renascer) não o vê, por isso não dispara contra o corpo
+      // e volta ao posto ou à patrulha (Guard)
+      bool jogadorMorto = statsJogador != null && statsJogador.isDead;
+      playerInVisionRadius = !jogadorMorto && Physics.CheckSphere(transform.position, visionRadius, playerLayer);
+      playerInShootingRadius = !jogadorMorto && Physics.CheckSphere(transform.position, shootingRadius, playerLayer);
 
       // acabou de te ver (no frame anterior não via): bip de alerta
       if (playerInVisionRadius && !viaJogador && Time.time >= proximoAlerta)
@@ -730,6 +770,9 @@ public class EnemyDrone : MonoBehaviour
 
    private void enemyDie()
    {
+      // o GestorRespawn usa isto para saber se morreu antes ou depois do último checkpoint
+      MomentoMorte = Time.time;
+
       // DestroyEffect.Play();
       // enemyAgent.SetDestination(transform.position);
       enemySpeed = 0f;
@@ -783,7 +826,105 @@ public class EnemyDrone : MonoBehaviour
 // põe-no a rodar numa direção ao acaso, para cair aos rebolões
       rb.angularVelocity = UnityEngine.Random.insideUnitSphere * giroQueda;
       
-      Object.Destroy(gameObject, 5.0f);
+      // com o GestorRespawn na cena, o drone só se esconde: pode voltar quando o jogador renasce num checkpoint.
+      // Sem ele, é apagado como antes
+      if (GestorRespawn.Instancia != null) Invoke(nameof(EsconderCorpo), 5f);
+      else Object.Destroy(gameObject, 5.0f);
+   }
+
+   // 5 s depois de cair (com o GestorRespawn): desaparece, mas o objeto fica na cena, desligado
+   private void EsconderCorpo()
+   {
+      gameObject.SetActive(false);
+   }
+
+   // ---------- Respawn do jogador (chamadas do GestorRespawn) ----------
+
+   // o jogador renasceu: volta aos raios do Inspector (deixa de o perseguir) e à patrulha
+   public void Esquecer()
+   {
+      if (presentHealth <= 0) return;
+      ReporRaios();
+      viaJogador = false;
+      playerInVisionRadius = false;
+      playerInShootingRadius = false;
+   }
+
+   // põe-no já no sítio onde estava no início do nível, virado como estava. Quem patrulha recomeça do 1.º ponto
+   public void VoltarAoPosto()
+   {
+      if (presentHealth <= 0) return;
+      currentEnemyPosition = 0;
+      transform.SetPositionAndRotation(posicaoInicial, rotacaoInicial);
+      posicaoAnterior = posicaoInicial;
+   }
+
+   // volta a voar no posto, com a vida cheia (o jogador renasceu num checkpoint e este drone caiu depois disso)
+   public void Reviver()
+   {
+      CancelInvoke();          // o EsconderCorpo e os tiros que estivessem marcados
+      StopAllCoroutines();     // o motor a calar-se, a luz da explosão e o laser
+
+      MomentoMorte = -1f;
+      presentHealth = enemyHealth;
+      enemySpeed = enemySpeedInicial;
+      previouslyShoot = false;
+      atordoadoAte = 0f;
+
+      // física: deixa de cair e volta a atravessar tudo
+      Rigidbody rb = GetComponent<Rigidbody>();
+      if (rb != null)
+      {
+         rb.linearVelocity = Vector3.zero;
+         rb.angularVelocity = Vector3.zero;
+         if (tinhaRigidbody)
+         {
+            rb.isKinematic = rbCinematicoInicial;
+            rb.useGravity = rbGravidadeInicial;
+         }
+         else
+         {
+            // foi o enemyDie() que o acrescentou
+            rb.isKinematic = true;
+            rb.useGravity = false;
+            Destroy(rb);
+         }
+      }
+      if (colisor != null) colisor.isTrigger = colisorEraTrigger;
+
+      // os materiais de antes de ficar preto
+      for (int i = 0; i < malhas.Count; i++)
+         if (malhas[i] != null) malhas[i].sharedMaterials = materiaisIniciais[i];
+
+      if (fumoAvariado != null) fumoAvariado.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+      if (linhaTiro != null) linhaTiro.enabled = false;
+      if (raioLaser != null) raioLaser.enabled = false;
+      forcaHelices = 1f;
+      inclinacao = Vector3.zero;
+      solavanco = Vector3.zero;
+
+      // liga-o, se já estava escondido
+      if (!gameObject.activeSelf) gameObject.SetActive(true);
+
+      // animação e peças como no início
+      if (anim != null)
+      {
+         anim.Rebind();
+         anim.Update(0f);
+      }
+      if (corpo != null)
+      {
+         corpo.localPosition = posicaoCorpoInicial;
+         corpo.localRotation = rotacaoCorpoInicial;
+      }
+      if (torreta != null) torreta.localRotation = rotacaoTorretaInicial;
+
+      // o motor volta a zumbir
+      LigarMotor();
+
+      ReporRaios();
+      VoltarAoPosto();
+      Esquecer();
    }
    
    // a luz da explosão fica no sítio onde ele rebentou, acende de repente e vai apagando

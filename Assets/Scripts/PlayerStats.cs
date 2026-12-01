@@ -19,6 +19,7 @@ public class PlayerStats : MonoBehaviour
 
     SuitAbilities abilities;
     float lastEnergyUseTime;
+    float invulneravelAte;   // depois de renascer, não leva dano até este momento (Time.time)
 
     void Awake()
     {
@@ -44,6 +45,7 @@ public class PlayerStats : MonoBehaviour
     public void TakeDamage(float amount)
     {
         if (isDead) return;
+        if (Time.time < invulneravelAte) return;   // acabou de renascer
 
         // Blindagem ligada: sofre só uma parte do dano
         if (abilities != null && abilities.armorActive)
@@ -102,11 +104,22 @@ public class PlayerStats : MonoBehaviour
     //     }
     // }
     
+    // chamado pelo GestorRespawn: volta à vida com a vida cheia. A energia fica como estava
+    public void Renascer(float segundosInvulneravel)
+    {
+        health = maxHealth;
+        isDead = false;
+        invulneravelAte = Time.time + segundosInvulneravel;
+    }
+
     private void PlayerDie()
     {
-        // avisa o terminal de autodestruição: se a contagem estiver a correr, pára e mostra a derrota
+        // avisa o terminal de autodestruição: se a contagem estiver a correr, pára (e, sem respawn, mostra a derrota)
         TerminalAutodestruicao terminal = FindFirstObjectByType<TerminalAutodestruicao>();
         if (terminal != null) terminal.JogadorMorreu();
+
+        // com o GestorRespawn na cena, o jogador renasce: não é destruído e o rato continua preso
+        if (GestorRespawn.Instancia != null && GestorRespawn.Instancia.JogadorMorreu()) return;
         
         // EndGameMenuUI.SetActive(true);
         Cursor.lockState = CursorLockMode.None;

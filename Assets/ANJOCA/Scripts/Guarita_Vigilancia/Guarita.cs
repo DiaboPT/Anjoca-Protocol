@@ -94,6 +94,8 @@ public class Guarita : MonoBehaviour
          if (soldado == null) continue;
          // já está cá fora e morreu (ainda não foi apagado): salta
          if (soldado.gameObject.activeSelf && soldado.presentHealth <= 0f) continue;
+         // RESPAWN: com o GestorRespawn, o corpo fica escondido (desligado) em vez de apagado: também salta
+         if (soldado.Morto) continue;
 
          bool estavaDentro = !soldado.gameObject.activeSelf;
 
