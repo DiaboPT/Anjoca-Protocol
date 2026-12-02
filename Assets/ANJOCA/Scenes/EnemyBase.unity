@@ -26635,7 +26635,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8778640817727080248, guid: afefab5f2b1998f4a816b494b279d72d, type: 3}
       propertyPath: luzesDaAla.Array.size
-      value: 13
+      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 8778640817727080248, guid: afefab5f2b1998f4a816b494b279d72d, type: 3}
       propertyPath: 'luzesDaAla.Array.data[0]'
@@ -26689,6 +26689,10 @@ PrefabInstance:
       propertyPath: 'luzesDaAla.Array.data[12]'
       value: 
       objectReference: {fileID: 823200610}
+    - target: {fileID: 8778640817727080248, guid: afefab5f2b1998f4a816b494b279d72d, type: 3}
+      propertyPath: 'luzesDaAla.Array.data[13]'
+      value: 
+      objectReference: {fileID: 1677572468}
     - target: {fileID: 8778640817727080248, guid: afefab5f2b1998f4a816b494b279d72d, type: 3}
       propertyPath: camarasHackeaveis.Array.size
       value: 1
@@ -97410,7 +97414,7 @@ Transform:
   m_GameObject: {fileID: 1908573160}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 19.5, y: 11.8, z: 19}
+  m_LocalPosition: {x: 935, y: 11.8, z: 19}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
