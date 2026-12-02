@@ -358,6 +358,37 @@ Light:
   m_LightUnit: 0
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 0
+--- !u!1 &13000080
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 13000081}
+  m_Layer: 0
+  m_Name: patrol spot 11
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &13000081
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 13000080}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -21, y: 2, z: -47}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1343320453}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &14379810
 GameObject:
   m_ObjectHideFlags: 0
@@ -2479,7 +2510,7 @@ Transform:
   m_GameObject: {fileID: 66470170}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5, y: 2, z: -27}
+  m_LocalPosition: {x: -9, y: 2, z: -4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4725,6 +4756,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 103489786}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &105029122
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 105029123}
+  m_Layer: 0
+  m_Name: patrol spot 20
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &105029123
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 105029122}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4, y: 2, z: -7}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1343320453}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &105676662
 GameObject:
   m_ObjectHideFlags: 0
@@ -20983,6 +21045,10 @@ PrefabInstance:
       propertyPath: shootingRadius
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 6681914822903982563, guid: 242a33f6b444de04abb7ad13cbcdb983, type: 3}
+      propertyPath: velocidadeAcao
+      value: 4
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -29601,7 +29667,7 @@ Transform:
   m_GameObject: {fileID: 487478936}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -40, y: 2, z: -27}
+  m_LocalPosition: {x: -35, y: 2, z: -4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -32050,6 +32116,8 @@ MonoBehaviour:
   hitLayers:
     serializedVersion: 2
     m_Bits: 499
+  alcanceMiraPrecisa: 300
+  dispersaoMiraPrecisa: 0.05
   rayVisual: {fileID: 541587692}
   ShootingRaycastArea: {fileID: 297837800}
   fireAction: {fileID: 3001919216989983466, guid: 35845fe01580c41289b024647b1d1c53, type: 3}
@@ -32403,6 +32471,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 561254229}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &563916002
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 563916003}
+  m_Layer: 0
+  m_Name: patrol spot 14
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &563916003
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 563916002}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -29, y: 2, z: -19}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1343320453}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &564715403
 GameObject:
   m_ObjectHideFlags: 0
@@ -33318,6 +33417,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1799421491408106394, guid: e5723b20869fc324897c7aaff154cd3b, type: 3}
   m_PrefabInstance: {fileID: 578388408}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &582773446
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 582773447}
+  m_Layer: 0
+  m_Name: patrol spot 18
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &582773447
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 582773446}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -6, y: 2, z: -27}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1343320453}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &584037201
 GameObject:
   m_ObjectHideFlags: 0
@@ -33580,6 +33710,37 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b63afbdcb8c301b4484433367bf00019, type: 3}
+--- !u!1 &591535968
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 591535969}
+  m_Layer: 0
+  m_Name: patrol spot 13
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &591535969
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 591535968}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -21, y: 2, z: -24}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1343320453}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &593600307
 GameObject:
   m_ObjectHideFlags: 0
@@ -39976,7 +40137,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 25568845075260481, guid: 6634ee6f490416d4d806dbb0d5ad6dab, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -148.5
+      value: -179
       objectReference: {fileID: 0}
     - target: {fileID: 25568845075260481, guid: 6634ee6f490416d4d806dbb0d5ad6dab, type: 3}
       propertyPath: m_LocalPosition.y
@@ -39984,7 +40145,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 25568845075260481, guid: 6634ee6f490416d4d806dbb0d5ad6dab, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -17.5
+      value: -39
       objectReference: {fileID: 0}
     - target: {fileID: 25568845075260481, guid: 6634ee6f490416d4d806dbb0d5ad6dab, type: 3}
       propertyPath: m_LocalRotation.w
@@ -40020,7 +40181,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5275695714973071650, guid: 6634ee6f490416d4d806dbb0d5ad6dab, type: 3}
       propertyPath: m_Size.x
-      value: 173
+      value: 234
       objectReference: {fileID: 0}
     - target: {fileID: 5275695714973071650, guid: 6634ee6f490416d4d806dbb0d5ad6dab, type: 3}
       propertyPath: m_Size.y
@@ -40028,7 +40189,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5275695714973071650, guid: 6634ee6f490416d4d806dbb0d5ad6dab, type: 3}
       propertyPath: m_Size.z
-      value: 265
+      value: 308
       objectReference: {fileID: 0}
     - target: {fileID: 6682446701963825956, guid: 6634ee6f490416d4d806dbb0d5ad6dab, type: 3}
       propertyPath: 'snipers.Array.data[0]'
@@ -40844,6 +41005,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 9115576201424968330, guid: 6d53038d59b61504691411f64bcfc3b3, type: 3}
   m_PrefabInstance: {fileID: 761378127}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &762776490
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 762776491}
+  m_Layer: 0
+  m_Name: patrol spot 17
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &762776491
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 762776490}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -16, y: 2, z: -44}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1343320453}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &765738140
 GameObject:
   m_ObjectHideFlags: 0
@@ -44882,7 +45074,7 @@ GameObject:
   - component: {fileID: 856171822}
   - component: {fileID: 856171821}
   - component: {fileID: 856171820}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Filtro_MiraPrecisa
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -49914,7 +50106,7 @@ Transform:
   m_GameObject: {fileID: 988665072}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -22, y: 2, z: -30}
+  m_LocalPosition: {x: -30, y: 2, z: -2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -52264,7 +52456,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 25568845075260481, guid: 6634ee6f490416d4d806dbb0d5ad6dab, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -100
+      value: -83
       objectReference: {fileID: 0}
     - target: {fileID: 25568845075260481, guid: 6634ee6f490416d4d806dbb0d5ad6dab, type: 3}
       propertyPath: m_LocalPosition.y
@@ -52272,7 +52464,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 25568845075260481, guid: 6634ee6f490416d4d806dbb0d5ad6dab, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -235
+      value: -262.5
       objectReference: {fileID: 0}
     - target: {fileID: 25568845075260481, guid: 6634ee6f490416d4d806dbb0d5ad6dab, type: 3}
       propertyPath: m_LocalRotation.w
@@ -52308,7 +52500,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5275695714973071650, guid: 6634ee6f490416d4d806dbb0d5ad6dab, type: 3}
       propertyPath: m_Size.x
-      value: 200
+      value: 234
       objectReference: {fileID: 0}
     - target: {fileID: 5275695714973071650, guid: 6634ee6f490416d4d806dbb0d5ad6dab, type: 3}
       propertyPath: m_Size.y
@@ -52316,7 +52508,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5275695714973071650, guid: 6634ee6f490416d4d806dbb0d5ad6dab, type: 3}
       propertyPath: m_Size.z
-      value: 170
+      value: 225
       objectReference: {fileID: 0}
     - target: {fileID: 6682446701963825956, guid: 6634ee6f490416d4d806dbb0d5ad6dab, type: 3}
       propertyPath: 'snipers.Array.data[0]'
@@ -56415,6 +56607,37 @@ MonoBehaviour:
   - {fileID: 1478984009}
   - {fileID: 1551102899}
   bonusVisao: 0
+--- !u!1 &1157171926
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1157171927}
+  m_Layer: 0
+  m_Name: patrol spot 10
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1157171927
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1157171926}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -21, y: 2, z: -47}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1343320453}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1160182100
 GameObject:
   m_ObjectHideFlags: 0
@@ -58260,7 +58483,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 25568845075260481, guid: 6634ee6f490416d4d806dbb0d5ad6dab, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 50
+      value: 31.5
       objectReference: {fileID: 0}
     - target: {fileID: 25568845075260481, guid: 6634ee6f490416d4d806dbb0d5ad6dab, type: 3}
       propertyPath: m_LocalPosition.y
@@ -58268,7 +58491,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 25568845075260481, guid: 6634ee6f490416d4d806dbb0d5ad6dab, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -139.5
+      value: -156.5
       objectReference: {fileID: 0}
     - target: {fileID: 25568845075260481, guid: 6634ee6f490416d4d806dbb0d5ad6dab, type: 3}
       propertyPath: m_LocalRotation.w
@@ -58304,11 +58527,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5275695714973071650, guid: 6634ee6f490416d4d806dbb0d5ad6dab, type: 3}
       propertyPath: m_Size.x
-      value: 100
+      value: 155
       objectReference: {fileID: 0}
     - target: {fileID: 5275695714973071650, guid: 6634ee6f490416d4d806dbb0d5ad6dab, type: 3}
       propertyPath: m_Size.z
-      value: 107
+      value: 141
       objectReference: {fileID: 0}
     - target: {fileID: 6682446701963825956, guid: 6634ee6f490416d4d806dbb0d5ad6dab, type: 3}
       propertyPath: soldados.Array.size
@@ -62306,7 +62529,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 25568845075260481, guid: 6634ee6f490416d4d806dbb0d5ad6dab, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 50
+      value: 34
       objectReference: {fileID: 0}
     - target: {fileID: 25568845075260481, guid: 6634ee6f490416d4d806dbb0d5ad6dab, type: 3}
       propertyPath: m_LocalPosition.y
@@ -62314,7 +62537,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 25568845075260481, guid: 6634ee6f490416d4d806dbb0d5ad6dab, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -246.5
+      value: -252
       objectReference: {fileID: 0}
     - target: {fileID: 25568845075260481, guid: 6634ee6f490416d4d806dbb0d5ad6dab, type: 3}
       propertyPath: m_LocalRotation.w
@@ -62350,7 +62573,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5275695714973071650, guid: 6634ee6f490416d4d806dbb0d5ad6dab, type: 3}
       propertyPath: m_Size.x
-      value: 100
+      value: 132
       objectReference: {fileID: 0}
     - target: {fileID: 5275695714973071650, guid: 6634ee6f490416d4d806dbb0d5ad6dab, type: 3}
       propertyPath: m_Size.y
@@ -62358,7 +62581,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5275695714973071650, guid: 6634ee6f490416d4d806dbb0d5ad6dab, type: 3}
       propertyPath: m_Size.z
-      value: 107
+      value: 124
       objectReference: {fileID: 0}
     - target: {fileID: 6682446701963825956, guid: 6634ee6f490416d4d806dbb0d5ad6dab, type: 3}
       propertyPath: snipers.Array.size
@@ -63128,13 +63351,13 @@ MonoBehaviour:
   thermalUnlocked: 0
   speedUnlocked: 0
   boostedJumpHeight: 6
-  jumpDrainPerSecond: 3
+  jumpDrainPerSecond: 8
   armorDamageMultiplier: 0.5
-  armorDrainPerSecond: 5
-  precisionDrainPerSecond: 4
-  thermalDrainPerSecond: 5
+  armorDrainPerSecond: 10
+  precisionDrainPerSecond: 15
+  thermalDrainPerSecond: 10
   speedMultiplier: 2
-  speedDrainPerSecond: 6
+  speedDrainPerSecond: 12
   jumpActive: 0
   armorActive: 0
   precisionActive: 0
@@ -64832,6 +65055,37 @@ Transform:
   - {fileID: 953732652}
   m_Father: {fileID: 1677169643}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1342256875
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1342256876}
+  m_Layer: 0
+  m_Name: patrol spot 15
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1342256876
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1342256875}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -13, y: 2, z: -19}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1343320453}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1342767227
 GameObject:
   m_ObjectHideFlags: 0
@@ -64978,6 +65232,21 @@ Transform:
   - {fileID: 1814257809}
   - {fileID: 988665073}
   - {fileID: 487478937}
+  - {fileID: 1552226325}
+  - {fileID: 1353058157}
+  - {fileID: 1648290919}
+  - {fileID: 2012455991}
+  - {fileID: 1157171927}
+  - {fileID: 13000081}
+  - {fileID: 1504284193}
+  - {fileID: 591535969}
+  - {fileID: 563916003}
+  - {fileID: 1342256876}
+  - {fileID: 1504998589}
+  - {fileID: 762776491}
+  - {fileID: 582773447}
+  - {fileID: 1635289413}
+  - {fileID: 105029123}
   m_Father: {fileID: 1379965723}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1345839998
@@ -65197,6 +65466,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 9115576201424968330, guid: 6d53038d59b61504691411f64bcfc3b3, type: 3}
   m_PrefabInstance: {fileID: 616670106}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1353058156
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1353058157}
+  m_Layer: 0
+  m_Name: patrol spot 7
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1353058157
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1353058156}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -45, y: 2, z: -18}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1343320453}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1353162180
 GameObject:
   m_ObjectHideFlags: 0
@@ -66541,13 +66841,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Drone_Facility
   dronePrefab: {fileID: 5440488305276605012, guid: 242a33f6b444de04abb7ad13cbcdb983, type: 3}
   drones: []
-  maxDrones: 3
+  maxDrones: 6
+  intervaloSpawn: 30
   patrolPoints:
   - {fileID: 1487965617}
   - {fileID: 66470170}
   - {fileID: 1814257808}
   - {fileID: 988665072}
   - {fileID: 487478936}
+  - {fileID: 1552226324}
+  - {fileID: 1353058156}
+  - {fileID: 1648290918}
+  - {fileID: 2012455990}
+  - {fileID: 1157171926}
+  - {fileID: 13000080}
+  - {fileID: 1504284192}
+  - {fileID: 591535968}
+  - {fileID: 563916002}
+  - {fileID: 1342256875}
+  - {fileID: 1504998588}
+  - {fileID: 762776490}
+  - {fileID: 582773446}
+  - {fileID: 1635289412}
+  - {fileID: 105029122}
   droneSpawnTimer: 0
 --- !u!65 &1379965720
 BoxCollider:
@@ -71967,7 +72283,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1487965618}
   m_Layer: 0
-  m_Name: patrol spot
+  m_Name: patrol spot 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -72600,6 +72916,68 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1799421491408106394, guid: e5723b20869fc324897c7aaff154cd3b, type: 3}
   m_PrefabInstance: {fileID: 1503574047}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1504284192
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1504284193}
+  m_Layer: 0
+  m_Name: patrol spot 12
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1504284193
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1504284192}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -21, y: 2, z: -36}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1343320453}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1504998588
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1504998589}
+  m_Layer: 0
+  m_Name: patrol spot 16
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1504998589
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1504998588}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -8, y: 2, z: -36}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1343320453}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1506405486
 GameObject:
   m_ObjectHideFlags: 0
@@ -73922,6 +74300,37 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6126416156900498517, guid: 6d53038d59b61504691411f64bcfc3b3, type: 3}
   m_PrefabInstance: {fileID: 849807224}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1552226324
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1552226325}
+  m_Layer: 0
+  m_Name: patrol spot 6
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1552226325
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1552226324}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -43, y: 2, z: -8}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1343320453}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1557288209
 GameObject:
   m_ObjectHideFlags: 0
@@ -76537,6 +76946,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1799421491408106394, guid: e5723b20869fc324897c7aaff154cd3b, type: 3}
   m_PrefabInstance: {fileID: 1630413341}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1635289412
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1635289413}
+  m_Layer: 0
+  m_Name: patrol spot 19
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1635289413
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1635289412}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1, y: 2, z: -20}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1343320453}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1638511720
 GameObject:
   m_ObjectHideFlags: 0
@@ -76961,6 +77401,37 @@ Transform:
   - {fileID: 1794505416}
   m_Father: {fileID: 1122303624}
   m_LocalEulerAnglesHint: {x: 290.68, y: 1.948, z: 95.457}
+--- !u!1 &1648290918
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1648290919}
+  m_Layer: 0
+  m_Name: patrol spot 8
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1648290919
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1648290918}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -44, y: 2, z: -28}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1343320453}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1648553560 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5868821679037985662, guid: 87af9f70e39f28e40bda8f29676c94ad, type: 3}
@@ -88764,7 +89235,7 @@ Transform:
   m_GameObject: {fileID: 1814257808}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -21, y: 2, z: -41}
+  m_LocalPosition: {x: -12, y: 2, z: -2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -90603,6 +91074,10 @@ PrefabInstance:
     - target: {fileID: 6681914822903982563, guid: 242a33f6b444de04abb7ad13cbcdb983, type: 3}
       propertyPath: shootingRadius
       value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6681914822903982563, guid: 242a33f6b444de04abb7ad13cbcdb983, type: 3}
+      propertyPath: velocidadeAcao
+      value: 4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -98392,6 +98867,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2010032429}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &2012455990
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2012455991}
+  m_Layer: 0
+  m_Name: patrol spot 9
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2012455991
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2012455990}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -39, y: 2, z: -36}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1343320453}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2013410473
 GameObject:
   m_ObjectHideFlags: 1
@@ -104560,6 +105066,8 @@ MonoBehaviour:
   hitLayers:
     serializedVersion: 2
     m_Bits: 499
+  alcanceMiraPrecisa: 300
+  dispersaoMiraPrecisa: 0.05
   rayVisual: {fileID: 6137807463818348612}
   ShootingRaycastArea: {fileID: 389905231}
   fireAction: {fileID: 3001919216989983466, guid: 35845fe01580c41289b024647b1d1c53, type: 3}
