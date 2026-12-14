@@ -5,16 +5,14 @@ using UnityEngine;
 //
 //    Ruido.Emitir(posicao, raio, TipoRuido.Tiro, this);
 //
-// e cada soldado ligado (Enemy) e cada drone (EnemyDrone) decide se ouviu:
+// e cada soldado ligado (Enemy) decide se ouviu:
 //  1. Está a menos de "raio" metros? Se não, não ouve.
 //  2. Há uma parede ou laje pelo meio? O raio conta metade.
-//  3. Está noutro piso (mais de 2.5 m acima ou abaixo)? O raio conta um terço, menos nas explosões
-//     e nos drones (voam a ~15 m do chão e ouvem pelo ar: para eles só contam as paredes e os montes).
+//  3. Está noutro piso (mais de 2.5 m acima ou abaixo)? O raio conta um terço, menos nas explosões.
 // Quem ouve fica com o sítio do barulho com um erro de 1 a 3 m (maior quanto mais longe), por isso
 // vai ver o que foi mas não vai direito a ti. Ouvir nunca o põe a disparar: só disparam quando te veem.
 //
-// É só código: não vai em nenhum objeto. Os soldados e os drones registam-se sozinhos (Enemy.OnEnable, EnemyDrone.OnEnable).
-// Os drones só reagem aos tiros e às explosões: voam até por cima do sítio e procuram lá.
+// É só código: não vai em nenhum objeto. Os soldados registam-se sozinhos (Enemy.OnEnable).
 // Quem emite hoje: Weapon (tiro), RuidoPassosJogador (passos e aterrar), Enemy (aviso e grito).
 // A conversa "Distrair guardas com ruído" vai juntar o objeto atirado e o rádio (tipos Objeto e Radio).
 
@@ -46,7 +44,7 @@ public class EventoRuido
    public int reagiram;
 }
 
-// quem pode ouvir (o Enemy e o EnemyDrone)
+// quem pode ouvir (o Enemy; mais tarde o drone)
 public interface IOuvinte
 {
    // de onde ouve (a cabeça)
@@ -159,8 +157,7 @@ public static class Ruido
          if (d > raio) continue;   // longe demais mesmo sem paredes
 
          float r = raio;
-         // os drones voam alto e ouvem pelo ar: para eles a diferença de altura nunca é outro piso
-         bool outroPiso = !(o is EnemyDrone) && Mathf.Abs(ouvidos.y - posicao.y) > AlturaOutroPiso;
+         bool outroPiso = Mathf.Abs(ouvidos.y - posicao.y) > AlturaOutroPiso;
          if (outroPiso && tipo != TipoRuido.Explosao) r *= FatorOutroPiso;
          if (d > r) continue;
          if (TemParede(posicao, ouvidos, raizOrigem, o.Raiz)) r *= FatorParede;

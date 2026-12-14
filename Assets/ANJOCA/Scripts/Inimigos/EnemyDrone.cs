@@ -2,9 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.Serialization;
 
-public class EnemyDrone : MonoBehaviour, IOuvinte
+public class EnemyDrone : MonoBehaviour
 {
    [Header("Enemy Drone Health and Damage")] 
    public float enemyHealth = 100f;
@@ -24,11 +23,7 @@ public class EnemyDrone : MonoBehaviour, IOuvinte
    [Header("Enemy Drone Guarding Var")]
    public GameObject[] walkPoints;
    private int currentEnemyPosition = 0;
-   // velocidade em ação: a perseguir-te, a ir ver um barulho (ou onde te perdeu) e a voltar ao posto (drones sem Walk Points).
-   // Antes chamava-se enemySpeed: o FormerlySerializedAs guarda os valores que já estavam no prefab e na cena
-   [FormerlySerializedAs("enemySpeed")] public float velocidadeAcao;
-   // velocidade a patrulhar os Walk Points (0 = a da Velocidade Acao)
-   public float velocidadePatrulha = 0f;
+   public float enemySpeed;
    private float walkingPointRadius = 2;
    
    
@@ -88,12 +83,6 @@ public class EnemyDrone : MonoBehaviour, IOuvinte
    public float desvioMira = 2f;
    // graus a somar ao desvio quando dispara a voar
    public float desvioExtraAVoar = 2f;
-   // metros acima do centro do jogador para onde aponta (de pé o centro fica a 1 m do chão, abaixado a 0,6 m).
-   // Antes apontava ao "Look", à altura dos joelhos (0,5 m), e os tiros que desviavam para baixo iam ao chão
-   public float subirMira = 0.2f;
-   // alcance do laser, em metros (nunca menos do que o Vision Radius + 2). Antes era só o Vision Radius:
-   // no limite da visão o jogador ficava mais longe do que isso e o laser parava antes de lhe chegar
-   public float alcanceTiro = 40f;
 
    [Header("Enemy Drone Animation and Spark Effect")]
    // public Animator anim;
@@ -147,28 +136,6 @@ public class EnemyDrone : MonoBehaviour, IOuvinte
    // segundos que o motor demora a calar-se enquanto cai
    public float duracaoDesligarMotor = 1.5f;
 
-   [Header("Ouvir (Ruido)")]
-   // ouve os tiros do jogador (a M4 ouve-se a 35 m, a Glock a 8 m) e vai ver o que foi.
-   // Desligado = só reage ao que vê e aos tiros que leva
-   public bool ouvirTiros = true;
-   // segundos que fica a procurar por cima do sítio do barulho antes de voltar ao posto ou à patrulha
-   public float tempoInvestigar = 10f;
-   // graus por segundo que roda no sítio enquanto procura (só se vê; a visão é uma esfera à volta dele)
-   public float rodarAProcurar = 45f;
-   // perdeu-te de vista: vai ao sítio onde te viu pela última vez e procura lá (Tempo Investigar)
-   public bool procurarOndeTeViu = true;
-
-   [Header("Perseguir")]
-   // Vision Radius enquanto te persegue (antes era 30, igual ao do prefab, e perdia-te logo que te afastavas).
-   // A 17,5 m de altura, 45 dá ~42 m na horizontal
-   public float visaoPerseguir = 45f;
-   // onde ouviu o barulho (só conta o X e o Z: voa sempre à altura a que já ia)
-   private Vector3 pontoInvestigar;
-   // a caminho do barulho ou a procurar lá
-   private bool investigando = false;
-   // momento (Time.time) em que deixa de procurar; -1 = ainda não chegou ao sítio
-   private float procurarAte = -1f;
-
    [Header("Enemy Drone Mood/Situation")] 
    public float visionRadius;
    public float shootingRadius;
@@ -189,7 +156,7 @@ public class EnemyDrone : MonoBehaviour, IOuvinte
    public float MomentoMorte { get; private set; } = -1f;
    public bool Morto => MomentoMorte >= 0f;
    // como estava no Inspector, para repor quando volta
-   private float velocidadeAcaoInicial;
+   private float enemySpeedInicial;
    private Collider colisor;
    private bool colisorEraTrigger;
    private bool tinhaRigidbody;
@@ -203,8 +170,6 @@ public class EnemyDrone : MonoBehaviour, IOuvinte
 
    // RESPAWN: para saber se o jogador está morto
    private PlayerStats statsJogador;
-   // cápsula do jogador, para apontar ao peito (de pé ou abaixado)
-   private CharacterController ccJogador;
    
    // material que o inimigo passa a usar quando morre
    public Material materialMorto;
@@ -244,7 +209,6 @@ public class EnemyDrone : MonoBehaviour, IOuvinte
       // healthBar.GiveFullHealthBar(enemyHealth);
       playerBody = GameObject.Find("Player").transform;
       statsJogador = playerBody.GetComponent<PlayerStats>();   // RESPAWN
-      ccJogador = playerBody.GetComponent<CharacterController>();
       // enemyAgent =  GetComponent<NavMeshAgent>();
 
       // num prefab não dá para guardar objetos da cena: se o Look Point vier vazio, vai buscar o "Look" do Player
@@ -258,7 +222,7 @@ public class EnemyDrone : MonoBehaviour, IOuvinte
       shootingRadiusInicial = shootingRadius;
 
       // guardados para o Reviver(): ao morrer, o drone muda de material, passa a sólido e ganha gravidade
-      velocidadeAcaoInicial = velocidadeAcao;
+      enemySpeedInicial = enemySpeed;
       colisor = GetComponent<Collider>();
       if (colisor != null) colisorEraTrigger = colisor.isTrigger;
       Rigidbody rbInicial = GetComponent<Rigidbody>();
@@ -307,17 +271,6 @@ public class EnemyDrone : MonoBehaviour, IOuvinte
       LigarMotor();
    }
 
-   // só ouve enquanto está ligado (como os soldados). Morto, o Ouvir() ignora tudo
-   private void OnEnable()
-   {
-      Ruido.Registar(this);
-   }
-
-   private void OnDisable()
-   {
-      Ruido.Remover(this);
-   }
-
    // o motor tem um Audio Source à parte, em loop, para os tiros e os bips não o interromperem
    private void LigarMotor()
    {
@@ -353,10 +306,6 @@ public class EnemyDrone : MonoBehaviour, IOuvinte
       playerInVisionRadius = !jogadorMorto && Physics.CheckSphere(transform.position, visionRadius, playerLayer);
       playerInShootingRadius = !jogadorMorto && Physics.CheckSphere(transform.position, shootingRadius, playerLayer);
 
-      // acabou de te perder de vista (no frame anterior via): vai ao sítio onde estavas e procura lá
-      if (!playerInVisionRadius && viaJogador && !jogadorMorto && procurarOndeTeViu)
-         Investigar(playerBody.position);
-
       // acabou de te ver (no frame anterior não via): bip de alerta
       if (playerInVisionRadius && !viaJogador && Time.time >= proximoAlerta)
       {
@@ -365,15 +314,7 @@ public class EnemyDrone : MonoBehaviour, IOuvinte
       }
       viaJogador = playerInVisionRadius;
 
-      // já te vê (ou estás morto): o barulho que foi ver deixa de interessar
-      if (playerInVisionRadius || jogadorMorto) PararDeInvestigar();
-
-      if (!playerInVisionRadius && !playerInShootingRadius)
-      {
-         // ouviu um tiro: vai ver o que foi; senão, volta ao posto ou à patrulha
-         if (investigando) ProcurarBarulho();
-         else Guard();
-      }
+      if (!playerInVisionRadius && !playerInShootingRadius) Guard();
 
       if (playerInVisionRadius && !playerInShootingRadius) PursuePlayer();
       if (playerInVisionRadius && playerInShootingRadius) ShootPlayer(); 
@@ -394,11 +335,11 @@ public class EnemyDrone : MonoBehaviour, IOuvinte
       }
    }
 
-   // 0 = parado no ar, 1 = à velocidade normal (Velocidade Acao)
+   // 0 = parado no ar, 1 = à velocidade normal (Enemy Speed)
    private float RapidezRelativa()
    {
-      if (velocidadeAcao <= 0f) return 0f;
-      return Mathf.Clamp01(velocidadeAtual.magnitude / velocidadeAcao);
+      if (enemySpeed <= 0f) return 0f;
+      return Mathf.Clamp01(velocidadeAtual.magnitude / enemySpeed);
    }
 
    // corre depois das animações: hélices, pairar, inclinar, solavanco e torreta
@@ -431,7 +372,7 @@ public class EnemyDrone : MonoBehaviour, IOuvinte
 
       // inclina para o lado para onde voa (velocidade passada para os eixos do drone)
       Vector3 v = transform.InverseTransformDirection(velocidadeAtual);
-      Vector3 alvo = new Vector3(v.z, 0f, -v.x) / Mathf.Max(velocidadeAcao, 0.01f) * inclinacaoMaxima;
+      Vector3 alvo = new Vector3(v.z, 0f, -v.x) / Mathf.Max(enemySpeed, 0.01f) * inclinacaoMaxima;
       alvo = Vector3.ClampMagnitude(alvo, inclinacaoMaxima);
       inclinacao = Vector3.Lerp(inclinacao, alvo, 4f * Time.deltaTime);
 
@@ -479,7 +420,7 @@ public class EnemyDrone : MonoBehaviour, IOuvinte
       }
 
       transform.position = Vector3.MoveTowards(transform.position, walkPoints[currentEnemyPosition].transform.position,
-         Time.deltaTime * velocidadeAcao);
+         Time.deltaTime * enemySpeed);
       // changing enemy facing
       transform.LookAt(walkPoints[currentEnemyPosition].transform.position);
    }*/
@@ -494,7 +435,7 @@ public class EnemyDrone : MonoBehaviour, IOuvinte
       {
          // voa em linha reta para a posição guardada no Awake(), à velocidade normal
          // se já lá estiver, não se mexe; se te perseguiu, volta
-         VoarPara(posicaoInicial, velocidadeAcao);
+         VoarPara(posicaoInicial, enemySpeed);
 
          // a menos de 0,1 m do posto conta como chegado
          if (Vector3.Distance(transform.position, posicaoInicial) < 0.1f)
@@ -506,72 +447,11 @@ public class EnemyDrone : MonoBehaviour, IOuvinte
       }
       
       Vector3 alvo = walkPoints[currentEnemyPosition].transform.position;
-      VoarPara(alvo, velocidadePatrulha > 0f ? velocidadePatrulha : velocidadeAcao);
+      VoarPara(alvo, enemySpeed);
       if (Vector3.Distance(transform.position, alvo) < 0.1f)
          currentEnemyPosition = (currentEnemyPosition + 1) % walkPoints.Length;
    }
    
-   // ---------- Ouvido (Ruido.cs) ----------
-
-   public Vector3 Ouvidos => transform.position;
-   public Transform Raiz => transform;
-
-   // chamada pelo Ruido.Emitir quando este drone ouve um barulho.
-   // ponto: onde acha que foi (com 1 a 3 m de erro). Devolve true se reagiu
-   public bool Ouvir(EventoRuido ruido, Vector3 ponto, float distancia)
-   {
-      if (!ouvirTiros || presentHealth <= 0f) return false;
-      if (statsJogador != null && statsJogador.isDead) return false;
-      // já te vê: o barulho não acrescenta nada
-      if (playerInVisionRadius) return false;
-      // só os tiros do jogador e as explosões (passos, gritos e avisos dos soldados não)
-      if (ruido.tipo != TipoRuido.Tiro && ruido.tipo != TipoRuido.Explosao) return false;
-
-      Investigar(ponto);
-      return true;
-   }
-
-   // passa a ir ver o sítio do barulho
-   private void Investigar(Vector3 ponto)
-   {
-      Vector3 novo = new Vector3(ponto.x, 0f, ponto.z);
-      // já está a procurar ali perto (uma rajada): só estica o tempo, sem voltar a voar
-      if (investigando && procurarAte >= 0f && (novo - pontoInvestigar).sqrMagnitude < 16f)
-      {
-         procurarAte = Time.time + tempoInvestigar;
-         return;
-      }
-      pontoInvestigar = novo;
-      investigando = true;
-      procurarAte = -1f;
-   }
-
-   // voa até por cima do sítio do barulho, à altura a que já ia, e fica lá a rodar devagar à procura.
-   // Se te vir pelo caminho ou lá, o Update passa logo a perseguir-te
-   private void ProcurarBarulho()
-   {
-      // não te vê: os raios voltam aos do Inspector (como no Guard)
-      ReporRaios();
-
-      Vector3 alvo = new Vector3(pontoInvestigar.x, transform.position.y, pontoInvestigar.z);
-      if (procurarAte < 0f)
-      {
-         VoarPara(alvo, velocidadeAcao);
-         // a menos de 1 m conta como chegado: começa a contar o tempo de procura
-         if (Vector3.Distance(transform.position, alvo) < 1f) procurarAte = Time.time + tempoInvestigar;
-         return;
-      }
-
-      transform.Rotate(0f, rodarAProcurar * Time.deltaTime, 0f, Space.World);
-      if (Time.time >= procurarAte) PararDeInvestigar();
-   }
-
-   private void PararDeInvestigar()
-   {
-      investigando = false;
-      procurarAte = -1f;
-   }
-
    // volta aos raios que estavam no Inspector ao carregar Play
    private void ReporRaios()
    {
@@ -597,9 +477,8 @@ public class EnemyDrone : MonoBehaviour, IOuvinte
    private void PursuePlayer()
    {
       Vector3 alvo = new Vector3(playerBody.position.x, transform.position.y, playerBody.position.z);
-      VoarPara(alvo, velocidadeAcao);
-      // a perseguir vê mais longe (nunca menos do que o raio normal)
-      visionRadius = Mathf.Max(visaoPerseguir, visionRadiusInicial + bonusZona);
+      VoarPara(alvo, enemySpeed);
+      visionRadius = 30f;
       // shootingRadius = 16f;
       
       
@@ -636,15 +515,7 @@ public class EnemyDrone : MonoBehaviour, IOuvinte
       // sem ponta da arma (por exemplo logo depois de trocar o campo de Camera para Transform), dispara do centro do drone
       Transform ponta = ShootingRaycastArea != null ? ShootingRaycastArea : transform;
       Vector3 origem = ponta.position;
-      Vector3 alvoMira = PontoMira();
-      // + 2 m: no limite da visão o peito fica um pouco mais longe do que o topo da cápsula
-      float alcance = Mathf.Max(visionRadius + 2f, alcanceTiro);
-
-      // a visão (esfera) atravessa montes e paredes, o laser não: com a linha de tiro tapada não dispara
-      // e continua a aproximar-se (tenta outra vez no frame seguinte)
-      if (LinhaTapada(origem, alvoMira)) return;
-
-      Vector3 direcao = (alvoMira - origem).normalized;
+      Vector3 direcao = (LookPoint.position - origem).normalized;
 
       // pontaria imperfeita: desvia a direção um ângulo ao calhas (para os lados e para cima/baixo).
       // a linha do tiro usa esta mesma direção, por isso mostra o tiro desviado
@@ -654,10 +525,10 @@ public class EnemyDrone : MonoBehaviour, IOuvinte
       direcao = Quaternion.LookRotation(direcao) * Quaternion.Euler(aoCalhas.y, aoCalhas.x, 0f) * Vector3.forward;
       
       // se não acertar em nada, a linha vai até ao alcance máximo
-      Vector3 fim = origem + direcao * alcance;
+      Vector3 fim = origem + direcao * visionRadius;
 
       RaycastHit hit;
-      if (Physics.Raycast(origem, direcao, out hit, alcance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+      if (Physics.Raycast(origem, direcao, out hit, visionRadius))
       {
          // Debug.Log("Shooting " + hit.transform.name);
          fim = hit.point;
@@ -712,29 +583,6 @@ public class EnemyDrone : MonoBehaviour, IOuvinte
       Invoke(nameof(ActiveShooting), timeBetweenShoot);
    }
    
-   // peito do jogador: o centro da cápsula (acompanha quando se abaixa) mais "subirMira"
-   private Vector3 PontoMira()
-   {
-      if (ccJogador != null) return ccJogador.bounds.center + Vector3.up * subirMira;
-      return LookPoint.position + Vector3.up * 0.7f;
-   }
-
-   // há alguma coisa sólida entre a arma e o jogador? (o próprio drone, o jogador e os triggers não contam)
-   private bool LinhaTapada(Vector3 origem, Vector3 alvo)
-   {
-      Vector3 dir = alvo - origem;
-      float dist = dir.magnitude;
-      if (dist < 0.05f) return false;
-      RaycastHit[] hits = Physics.RaycastAll(origem, dir / dist, dist, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
-      foreach (RaycastHit h in hits)
-      {
-         if (h.transform.IsChildOf(transform)) continue;
-         if (h.collider.GetComponentInParent<PlayerStats>() != null) continue;
-         return true;
-      }
-      return false;
-   }
-
    private void EsconderLinha()
    {
       linhaTiro.enabled = false;
@@ -839,15 +687,8 @@ public class EnemyDrone : MonoBehaviour, IOuvinte
       // healthBar.SetHealth(presentHealth);
       
       // + vision and shooting radius
-      visionRadius = Mathf.Max(40f, visaoPerseguir);
+      visionRadius = 40f;
       // shootingRadius = 30f;
-
-      // levou um tiro (de longe, fora da vista e de onde se ouve): vai ver de onde veio, com uns metros de erro
-      if (presentHealth > 0f && playerBody != null && !(statsJogador != null && statsJogador.isDead))
-      {
-         Vector2 erro = Random.insideUnitCircle * 3f;
-         Investigar(playerBody.position + new Vector3(erro.x, 0f, erro.y));
-      }
 
       if (presentHealth <= 0)
       {
@@ -934,7 +775,7 @@ public class EnemyDrone : MonoBehaviour, IOuvinte
 
       // DestroyEffect.Play();
       // enemyAgent.SetDestination(transform.position);
-      velocidadeAcao = 0f;
+      enemySpeed = 0f;
       shootingRadius = 0f;
       visionRadius = 0f;
       playerInVisionRadius = false;
@@ -1004,7 +845,6 @@ public class EnemyDrone : MonoBehaviour, IOuvinte
    {
       if (presentHealth <= 0) return;
       ReporRaios();
-      PararDeInvestigar();
       viaJogador = false;
       playerInVisionRadius = false;
       playerInShootingRadius = false;
@@ -1015,7 +855,6 @@ public class EnemyDrone : MonoBehaviour, IOuvinte
    {
       if (presentHealth <= 0) return;
       currentEnemyPosition = 0;
-      PararDeInvestigar();
       transform.SetPositionAndRotation(posicaoInicial, rotacaoInicial);
       posicaoAnterior = posicaoInicial;
    }
@@ -1028,10 +867,9 @@ public class EnemyDrone : MonoBehaviour, IOuvinte
 
       MomentoMorte = -1f;
       presentHealth = enemyHealth;
-      velocidadeAcao = velocidadeAcaoInicial;
+      enemySpeed = enemySpeedInicial;
       previouslyShoot = false;
       atordoadoAte = 0f;
-      PararDeInvestigar();
 
       // física: deixa de cair e volta a atravessar tudo
       Rigidbody rb = GetComponent<Rigidbody>();
