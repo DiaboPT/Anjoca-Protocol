@@ -64,6 +64,12 @@ public class AtivarInimigos : MonoBehaviour
          // o != null salta os que já foram apagados da cena
          if (inimigo == null) continue;
 
+         // já morreu (com o respawn, o corpo fica escondido na cena): não o volta a ligar
+         Enemy soldadoMorto = inimigo.GetComponent<Enemy>();
+         if (soldadoMorto != null && soldadoMorto.Morto) continue;
+         EnemyDrone droneMorto = inimigo.GetComponent<EnemyDrone>();
+         if (droneMorto != null && droneMorto.Morto) continue;
+
          // liga o inimigo: o Awake dele corre agora e guarda este sítio como o posto dele
          inimigo.SetActive(true);
 
@@ -78,3 +84,4 @@ public class AtivarInimigos : MonoBehaviour
       }
    }
 }
+

@@ -7361,7 +7361,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   walkPoints: []
-  enemySpeed: 5
+  enemySpeed: 15
+  velocidadePatrulha: 12
   shootingSound: {fileID: 8300000, guid: 5c2bb8df9f0ebf84296e09602ba030f8, type: 3}
   audioSource: {fileID: 0}
   sonsImpacto:
@@ -7386,8 +7387,10 @@ MonoBehaviour:
   duracaoLaser: 0.15
   energiaDrenada: 20
   efeitoImpactoLaser: {fileID: 8890714274993687858, guid: e311670d80e70714cb27251264c573ca, type: 3}
-  desvioMira: 2
-  desvioExtraAVoar: 2
+  desvioMira: 1.5
+  desvioExtraAVoar: 0.5
+  subirMira: 0.2
+  alcanceTiro: 40
   anim: {fileID: 0}
   muzzleSpark: {fileID: 7621763608397317107}
   luzDisparo: {fileID: 4391075453313148702}
@@ -7414,7 +7417,12 @@ MonoBehaviour:
   luzExplosao: {fileID: 3701037463215200850}
   duracaoLuzExplosao: 0.4
   duracaoDesligarMotor: 1.5
-  visionRadius: 15
+  ouvirTiros: 1
+  tempoInvestigar: 10
+  rodarAProcurar: 45
+  procurarOndeTeViu: 1
+  visaoPerseguir: 45
+  visionRadius: 30
   shootingRadius: 3
   playerInVisionRadius: 0
   playerInShootingRadius: 0

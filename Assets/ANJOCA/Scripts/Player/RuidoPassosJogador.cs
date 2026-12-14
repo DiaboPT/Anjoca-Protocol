@@ -44,6 +44,13 @@ public class RuidoPassosJogador : MonoBehaviour
    {
       if (cc == null) return;
 
+      // na escada da torre de vigia não se dão passos, e chegar ao chão no fim da escada não é aterrar de uma queda
+      if (movimento != null && movimento.NaEscada)
+      {
+         estavaNoChao = true;
+         return;
+      }
+
       bool noChao = cc.isGrounded;
 
       // aterrar depois de muito tempo no ar

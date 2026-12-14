@@ -44,6 +44,23 @@ public class PlayerMovement : MonoBehaviour
     // true enquanto a tecla de andar devagar está premida. Lido pelo RuidoPassosJogador e pela PercecaoInimigo
     public bool Devagar { get; private set; }
 
+    // true enquanto o jogador está agarrado à escada de uma torre de vigia. Quem o liga e desliga,
+    // e quem mexe o jogador enquanto está ligado, é o Torre_Vigia. Lido também pelo RuidoPassosJogador
+    public bool NaEscada { get; set; }
+
+    /**** DANO DE QUEDA ****/
+    [Header("Dano de queda")]
+    [Tooltip("Quedas até esta altura (metros) não tiram vida. O salto reforçado sobe 3 m.")]
+    public float alturaSemDano = 4f;
+    [Tooltip("Vida que tira por cada metro acima da Altura Sem Dano. A blindagem ligada corta metade (no PlayerStats).")]
+    public float danoPorMetro = 10f;
+    [Tooltip("Sons ao aterrar com dano: toca um ao calhas (Dor_1, Dor_2, Dor_3).")]
+    public AudioClip[] sonsDanoQueda;
+    [Range(0f, 1f)] public float volumeDanoQueda = 1f;
+    [Tooltip("Se ficar vazio, usa o AudioSource do Player, ou cria um.")]
+    public AudioSource fonteSomQueda;
+    /****************/
+
     Camera cam;
     float normalFOV;
 
@@ -51,6 +68,12 @@ public class PlayerMovement : MonoBehaviour
     SuitAbilities abilities;
     float verticalVelocity;
     float pitch;
+
+    /**** DANO DE QUEDA ****/
+    PlayerStats stats;
+    bool noAr;              // true desde que saiu do chão até voltar a tocar nele
+    float pontoMaisAlto;    // Y mais alto a que chegou enquanto esteve no ar
+    /****************/
 
     /**** CARLOS ****/
     // --- Coice das armas ---
@@ -74,6 +97,17 @@ public class PlayerMovement : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
         abilities = GetComponent<SuitAbilities>();
+
+        /**** DANO DE QUEDA ****/
+        stats = GetComponent<PlayerStats>();
+        if (fonteSomQueda == null) fonteSomQueda = GetComponent<AudioSource>();
+        if (fonteSomQueda == null)
+        {
+            fonteSomQueda = gameObject.AddComponent<AudioSource>();
+            fonteSomQueda.playOnAwake = false;
+            fonteSomQueda.spatialBlend = 0f;   // som 2D: é o próprio jogador
+        }
+        /****************/
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
@@ -166,6 +200,14 @@ public class PlayerMovement : MonoBehaviour
         Abaixado = querAbaixado || (alturaAtual < alturaDePe - 0.01f && !TemEspacoParaLevantar());
         AtualizarAltura();
 
+        // --- Escada da torre de vigia: quem mexe o jogador é o Torre_Vigia. Aqui não anda, não salta e não cai ---
+        if (NaEscada)
+        {
+            verticalVelocity = 0f;
+            noAr = false;   // DANO DE QUEDA: descer a escada não é cair. Se a largar a meio, conta só a partir daí
+            return;
+        }
+
         // --- Andar ---
         Vector3 move = Vector3.zero;
         if (kb.wKey.isPressed) move += transform.forward;
@@ -199,6 +241,7 @@ public class PlayerMovement : MonoBehaviour
 
         Vector3 velocity = move * speed;
         velocity.y = verticalVelocity;
+        float yAntes = transform.position.y;   // DANO DE QUEDA: de onde parte, se sair do chão agora
         controller.Move(velocity * Time.deltaTime);
 
         // A descer uma rampa, o empurrão de -2 não chega (na escada da cave, a andar, são precisos 3,3 m/s;
@@ -206,6 +249,8 @@ public class PlayerMovement : MonoBehaviour
         // no ar, procura chão logo abaixo e cola-o lá.
         if (estavaNoChao && !saltou && !controller.isGrounded)
             ColarAoChao();
+
+        VerificarQueda(yAntes);   // DANO DE QUEDA
 
         // --- Esc solta o rato (útil no editor) ---
         if (kb.escapeKey.wasPressedThisFrame)
@@ -272,6 +317,61 @@ public class PlayerMovement : MonoBehaviour
         controller.Move(Vector3.down * hit.distance);   // o Move para ao tocar no chão, por isso não o atravessa
         verticalVelocity = -2f;
     }
+
+    /**** RESPAWN ****/
+    // chamado pelo GestorRespawn quando o jogador renasce: olha em frente, sem coice nem queda acumulada
+    public void ReporAoRenascer()
+    {
+        pitch = 0f;
+        verticalVelocity = -2f;
+        coiceCima = 0f;
+        coiceLado = 0f;
+        NaEscada = false;   // se morreu agarrado à escada de uma torre de vigia
+        noAr = false;       // DANO DE QUEDA: renascer não é cair de onde morreu
+    }
+    /****************/
+
+    /**** DANO DE QUEDA ****/
+    // Chamado no fim de cada Update, depois de mexer o jogador.
+    // No ar, guarda o ponto mais alto a que chegou. Ao tocar no chão, a queda é esse ponto menos onde aterrou.
+    // Até alturaSemDano não acontece nada; acima disso tira danoPorMetro por cada metro a mais.
+    // O dano passa pelo PlayerStats.TakeDamage: com a blindagem ligada fica metade, e logo a seguir a renascer não tira nada.
+    void VerificarQueda(float yAntes)
+    {
+        float y = transform.position.y;
+
+        if (!controller.isGrounded)
+        {
+            if (!noAr)
+            {
+                noAr = true;
+                pontoMaisAlto = yAntes;   // saiu do chão agora: conta a partir de onde estava
+            }
+            pontoMaisAlto = Mathf.Max(pontoMaisAlto, y);   // a saltar ainda sobe: conta do topo do salto
+            return;
+        }
+
+        if (!noAr) return;   // já estava no chão
+        noAr = false;
+
+        float queda = pontoMaisAlto - y;
+        if (queda <= alturaSemDano || stats == null) return;
+
+        float dano = (queda - alturaSemDano) * danoPorMetro;
+        float vidaAntes = stats.health;
+        stats.TakeDamage(dano);
+        float tirou = vidaAntes - stats.health;
+
+        Debug.Log("Queda de " + queda.ToString("0.0") + " m: tirou " + tirou.ToString("0.#") + " de vida");
+
+        // só faz o som se tirou mesmo vida (logo a seguir a renascer não tira)
+        if (tirou > 0f && sonsDanoQueda != null && sonsDanoQueda.Length > 0 && fonteSomQueda != null)
+        {
+            AudioClip som = sonsDanoQueda[Random.Range(0, sonsDanoQueda.Length)];
+            if (som != null) fonteSomQueda.PlayOneShot(som, volumeDanoQueda);
+        }
+    }
+    /****************/
 
     // Altura do salto: reforçada se o Salto do Fato estiver ligado
     public float GetJumpHeight()

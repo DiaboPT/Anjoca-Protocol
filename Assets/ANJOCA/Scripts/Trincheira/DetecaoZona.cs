@@ -269,6 +269,8 @@ public class DetecaoZona : MonoBehaviour
          Enemy r = reforcos[i];
          // apagado (morreu) ou já está cá fora
          if (r == null || r.gameObject.activeSelf) continue;
+         // RESPAWN: com o GestorRespawn, quem morreu fica escondido (desligado) em vez de apagado: não conta
+         if (r.Morto) continue;
 
          float distancia = Vector3.Distance(jogador.position, lugares[i]);
          if (distancia < distanciaMinima || distancia > distanciaMaxima) continue;
@@ -347,7 +349,7 @@ public class DetecaoZona : MonoBehaviour
       foreach (int i in escolhidos)
       {
          Enemy r = reforcos[i];
-         if (r == null) continue;
+         if (r == null || r.Morto) continue;
 
          // da primeira vez o Awake do Enemy corre agora e guarda este ponto como o posto dele,
          // por isso, quando te perde de vista, volta para aqui
@@ -407,6 +409,23 @@ public class DetecaoZona : MonoBehaviour
       DarBonus(reforcos, 0f);
 
       Debug.Log(name + ": fim do alarme", this);
+   }
+
+   // RESPAWN: chamado pelo GestorRespawn quando o jogador renasce, como se tivessem passado os 10 s sem o verem:
+   // o alarme acaba, a barra volta a 0 e os snipers deixam de estar em alarme.
+   // Os reforços que estão cá fora voltam ao ponto deles e desligam-se (RegressoReforcos). Os que ainda iam sair já não saem
+   public void Repor()
+   {
+      if (aChamar != null)
+      {
+         StopCoroutine(aChamar);
+         aChamar = null;
+      }
+      if (alarme) FimAlarme();
+      barra = 0f;
+      vistoAgora = false;
+      soldadoVe = false;
+      ultimaVezVisto = -999f;
    }
 
    private void AlarmeSnipers(bool ligado)

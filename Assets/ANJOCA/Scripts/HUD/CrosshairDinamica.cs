@@ -35,6 +35,10 @@ public class CrosshairDinamica : MonoBehaviour
     [Header("Alvo (fica vermelha)")]
     public float alcance = 100f;
     public LayerMask camadasAlvo = ~0;   // o mesmo que o Hit Layers do Weapon
+    // com a mira precisa, a cruz fica vermelha até ao alcance da arma na mão (o Alcance Mira Precisa do Weapon),
+    // para ficar vermelha à mesma distância a que a bala chega. Nunca fica mais curto do que o Alcance acima
+    TrocaArma trocaArma;
+    Weapon armaSemTroca;
 
     [Header("Referências (vazio = procura sozinho)")]
     public Transform jogador;
@@ -81,6 +85,19 @@ public class CrosshairDinamica : MonoBehaviour
         if (jogador == null && stats != null) jogador = stats.transform;
         if (stats != null) aprimoramentos = stats.GetComponent<SuitAbilities>();
         if (jogador != null) ultimaPosicao = jogador.position;
+
+        // a arma na mão: pelo TrocaArma (M4 ou Glock); sem ele, o Weapon ligado que houver na cena
+        trocaArma = FindFirstObjectByType<TrocaArma>();
+        if (trocaArma == null) armaSemTroca = FindFirstObjectByType<Weapon>();
+    }
+
+    // metros até onde a cruz procura um inimigo: o Alcance, ou mais, se a arma na mão chegar mais longe
+    // (com a mira precisa ligada)
+    float AlcanceAlvo()
+    {
+        Weapon arma = trocaArma != null ? trocaArma.ArmaAtiva : armaSemTroca;
+        if (arma == null) return alcance;
+        return Mathf.Max(alcance, arma.AlcanceAtual);
     }
 
     // true só com a Precisão ligada E o botão direito premido (e o jogador vivo)
@@ -174,7 +191,7 @@ public class CrosshairDinamica : MonoBehaviour
         // apanha também triggers, porque o Sphere Collider do drone é trigger (como no Weapon).
         // as outras caixas trigger estão na layer Ignore Raycast, por isso não contam
         if (camara != null && Physics.Raycast(camara.transform.position, camara.transform.forward,
-                out RaycastHit hit, alcance, camadasAlvo, QueryTriggerInteraction.Collide))
+                out RaycastHit hit, AlcanceAlvo(), camadasAlvo, QueryTriggerInteraction.Collide))
         {
             Enemy soldado = hit.collider.GetComponentInParent<Enemy>();
             if (soldado != null && soldado.presentHealth > 0f) inimigo = true;

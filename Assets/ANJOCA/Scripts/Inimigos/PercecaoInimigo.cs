@@ -97,6 +97,7 @@ public class PercecaoInimigo : MonoBehaviour
    private Enemy enemy;
    private Transform jogador;
    private CharacterController ccJogador;
+   private PlayerStats statsJogador;   // RESPAWN: para saber se o jogador está morto
    private PlayerMovement movimentoJogador;
    private Transform cabeca;          // osso Head do modelo (pode não existir)
    private int mascaraOclusao;        // o que tapa a vista
@@ -116,6 +117,7 @@ public class PercecaoInimigo : MonoBehaviour
       {
          ccJogador = jogador.GetComponent<CharacterController>();
          movimentoJogador = jogador.GetComponent<PlayerMovement>();
+         statsJogador = jogador.GetComponent<PlayerStats>();
       }
       if (anim != null && anim.isHuman) cabeca = anim.GetBoneTransform(HumanBodyBones.Head);
 
@@ -139,7 +141,9 @@ public class PercecaoInimigo : MonoBehaviour
       ultimaVerificacao = Time.time;
       proximaVerificacao = Time.time + intervaloVerificacao;
 
-      float subida = CalcularSubida();
+      // RESPAWN: com o jogador morto (caído, à espera de renascer) não o vê, por isso não dispara contra o corpo.
+      // Fica uns instantes virado para onde o viu e depois vai lá ver. Quando o jogador renasce, o GestorRespawn faz o soldado esquecê-lo
+      float subida = statsJogador != null && statsJogador.isDead ? 0f : CalcularSubida();
       VeAgora = subida > 0f;
 
       if (VeAgora)
@@ -161,6 +165,16 @@ public class PercecaoInimigo : MonoBehaviour
       velocidade.y = 0f;
       UltimaVelocidade = velocidade;
       MomentoContacto = Time.time;
+   }
+
+   // o jogador renasceu (chamado pelo Enemy.Esquecer()): o medidor volta a 0 e a pista apaga-se
+   public void Esquecer()
+   {
+      medidor = 0f;
+      VeAgora = false;
+      MomentoContacto = -1f;
+      UltimaPosicao = transform.position;
+      UltimaVelocidade = Vector3.zero;
    }
 
    // sobe o medidor de uma vez (levar um tiro, por exemplo). Nunca passa de 1

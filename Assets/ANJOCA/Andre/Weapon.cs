@@ -6,6 +6,20 @@ public class Weapon : MonoBehaviour {
     [SerializeField] private float range = 100f;
     [SerializeField] private LayerMask hitLayers;
 
+    /**** CARLOS ****/
+    [Header("Mira precisa (Precisão ligada + botão direito)")]
+    // metros que o tiro alcança enquanto usas a mira precisa (o zoom vê muito mais longe do que o Range).
+    // 0 = fica igual ao Range. Nunca baixa o alcance: se for menor do que o Range, vale o Range
+    [SerializeField] private float alcanceMiraPrecisa = 300f;
+    // cone fixo à volta da mira, em graus, enquanto usas a mira precisa (substitui a Dispersao Base).
+    // Mais pequeno do que a Dispersao Base: 0.05 dá ~17 cm de erro a 200 m (com a Dispersao Base 0.25 eram ~87 cm).
+    // 0 = acerta sempre no centro
+    [SerializeField] private float dispersaoMiraPrecisa = 0.05f;
+    // o SuitAbilities do Player (diz se a Precisão está ligada)
+    private SuitAbilities aprimoramentos;
+    private PlayerStats statsJogador;
+    /****************/
+
     [Header("Visual")]
     [SerializeField] private LineRenderer rayVisual;
     /**** CARLOS ****/
@@ -99,6 +113,28 @@ public class Weapon : MonoBehaviour {
         if (bracos != null) animBracos = bracos.GetComponent<Animator>();
         // o Weapon está dentro da Main Camera, que está dentro do Player
         jogador = GetComponentInParent<PlayerMovement>();
+        aprimoramentos = GetComponentInParent<SuitAbilities>();
+        statsJogador = GetComponentInParent<PlayerStats>();
+    }
+
+    // mira precisa = Precisão ligada (tecla 3) + botão direito premido, com o jogador vivo.
+    // A mesma regra do zoom no PlayerMovement e da CrosshairDinamica
+    public bool MiraPrecisa {
+        get {
+            if (statsJogador != null && statsJogador.isDead) return false;
+            bool precisaoLigada = aprimoramentos != null && aprimoramentos.precisionActive;
+            bool botaoDireito = Mouse.current != null && Mouse.current.rightButton.isPressed;
+            return precisaoLigada && botaoDireito;
+        }
+    }
+
+    // metros que o tiro alcança neste momento: o Range, ou o Alcance Mira Precisa com a mira precisa.
+    // A CrosshairDinamica usa isto para ficar vermelha à mesma distância a que a bala chega
+    public float AlcanceAtual {
+        get {
+            if (alcanceMiraPrecisa > 0f && MiraPrecisa) return Mathf.Max(range, alcanceMiraPrecisa);
+            return range;
+        }
     }
     /****************/
 
@@ -201,9 +237,11 @@ public class Weapon : MonoBehaviour {
         Vector3 origin = mira.position;
         Vector3 direction = mira.forward;
 
-        // o cone fixo da arma: um desvio pequeno à volta da mira, igual em todos os tiros
-        if (dispersaoBase > 0f) {
-            Vector2 desvio = Random.insideUnitCircle * Mathf.Tan(dispersaoBase * Mathf.Deg2Rad);
+        // o cone fixo da arma: um desvio pequeno à volta da mira, igual em todos os tiros.
+        // com a mira precisa usa o Dispersao Mira Precisa (mais pequeno); sem ela, o Dispersao Base
+        float cone = MiraPrecisa ? dispersaoMiraPrecisa : dispersaoBase;
+        if (cone > 0f) {
+            Vector2 desvio = Random.insideUnitCircle * Mathf.Tan(cone * Mathf.Deg2Rad);
             direction = (direction + mira.right * desvio.x + mira.up * desvio.y).normalized;
         }
 
@@ -216,13 +254,18 @@ public class Weapon : MonoBehaviour {
         }
         /****************/
 
-        Vector3 endPoint = origin + direction * range;
+        /**** CARLOS ****/
+        // com a mira precisa a bala vai mais longe (Alcance Mira Precisa); sem ela, fica no Range
+        float alcance = AlcanceAtual;
+        /****************/
+
+        Vector3 endPoint = origin + direction * alcance;
 
         if (Physics.Raycast(
             origin,
             direction,
             out RaycastHit hit,
-            range,
+            alcance,
             hitLayers)
         ) {
             endPoint = hit.point;

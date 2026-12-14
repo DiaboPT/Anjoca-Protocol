@@ -14,21 +14,61 @@ public class PlayerQueda : MonoBehaviour
 
     private bool morto = false;
 
+    /**** RESPAWN ****/
+    // como estava tudo no momento da morte, para o Levantar() repor
+    private bool[] estavamLigados;          // quais dos scripts da lista estavam ligados
+    private Vector3 posCameraAntes;
+    private Quaternion rotCameraAntes;
+    private Coroutine queda;
+    /****************/
+
     public void Morrer()
     {
         if (morto) return; // já caiu: não cai duas vezes
         morto = true;
 
-        // desliga os controlos
-        foreach (MonoBehaviour s in scriptsADesligar)
-            if (s != null) s.enabled = false;
+        // desliga os controlos (e guarda quais estavam ligados, para o respawn os voltar a ligar)
+        estavamLigados = new bool[scriptsADesligar.Length];
+        for (int i = 0; i < scriptsADesligar.Length; i++)
+        {
+            MonoBehaviour s = scriptsADesligar[i];
+            if (s == null) continue;
+            estavamLigados[i] = s.enabled;
+            s.enabled = false;
+        }
 
         // desliga o Character Controller, se houver
         CharacterController cc = GetComponent<CharacterController>();
         if (cc != null) cc.enabled = false;
 
-        StartCoroutine(Cair());
+        posCameraAntes = cameraPlayer.localPosition;
+        rotCameraAntes = cameraPlayer.localRotation;
+        queda = StartCoroutine(Cair());
     }
+
+    /**** RESPAWN ****/
+    // chamado pelo GestorRespawn quando o jogador renasce: a câmara volta ao sítio
+    // e os scripts que estavam ligados voltam a ligar-se
+    public void Levantar()
+    {
+        if (!morto) return;
+        morto = false;
+
+        if (queda != null) StopCoroutine(queda);
+        cameraPlayer.localPosition = posCameraAntes;
+        cameraPlayer.localRotation = rotCameraAntes;
+
+        CharacterController cc = GetComponent<CharacterController>();
+        if (cc != null) cc.enabled = true;
+
+        for (int i = 0; i < scriptsADesligar.Length; i++)
+        {
+            MonoBehaviour s = scriptsADesligar[i];
+            if (s != null && estavamLigados != null && i < estavamLigados.Length && estavamLigados[i])
+                s.enabled = true;
+        }
+    }
+    /****************/
 
     // tomba a câmara para trás e desce-a até ao chão
     private IEnumerator Cair()
