@@ -217,8 +217,7 @@ public class Sniper : MonoBehaviour
       }
       else
       {
-         // RESPAWN: se te perdeu porque morreste, não toca o som de perder a mira
-         if (viaAntes && !JogadorMorto()) Tocar(somPerdeu);
+         if (viaAntes) Tocar(somPerdeu);
          // levou um tiro há pouco: fica virado para ti
          if (Time.time < viradoAte) SeguirJogador();
          // fica um bocado a olhar para onde te viu; depois volta a varrer
@@ -328,12 +327,6 @@ public class Sniper : MonoBehaviour
 
    // ---------- Ver ----------
 
-   // RESPAWN
-   private bool JogadorMorto()
-   {
-      return statsJogador != null && statsJogador.isDead;
-   }
-
    // ponto a que o sniper aponta: o topo da cápsula do jogador (baixa quando ele se abaixa)
    private Vector3 PontoAlvo()
    {
@@ -344,14 +337,6 @@ public class Sniper : MonoBehaviour
    // o jogador está dentro do cone, ao alcance, e nada o tapa
    private bool VeJogador()
    {
-      // RESPAWN: com o jogador morto (caído, à espera de renascer) não o vê. Por isso não dispara,
-      // apaga o laser e, passado o Tempo Esquecer, volta a varrer
-      if (JogadorMorto())
-      {
-         motivo = "o jogador está morto";
-         return false;
-      }
-
       Vector3 alvo = PontoAlvo();
       Vector3 paraAlvo = alvo - transform.position;
       float distancia = paraAlvo.magnitude;

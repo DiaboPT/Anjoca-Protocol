@@ -35,12 +35,9 @@ public class DebugHUD : MonoBehaviour
         if (stats != null && stats.isDead && !mostrouDerrota && textoResultado != null)
         {
             mostrouDerrota = true;
-            // com o GestorRespawn na cena, o jogador renasce e a mensagem é escrita por ele
-            if (GestorRespawn.Instancia == null && !textoResultado.text.StartsWith("MISSÃO"))   // não apaga uma vitória já mostrada
+            if (!textoResultado.text.StartsWith("MISSÃO"))   // não apaga uma vitória já mostrada
                 textoResultado.text = "SINAL PERDIDO\nPerdeste";
         }
-        // renasceu: se voltar a morrer, volta a contar
-        if (stats != null && !stats.isDead) mostrouDerrota = false;
         
         Keyboard kb = Keyboard.current;
         if (kb == null || stats == null) return;

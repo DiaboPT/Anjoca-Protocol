@@ -32,8 +32,7 @@ public class Drone_Facility : MonoBehaviour
 
         if (droneSpawnTimer >= 60f)
         {
-            // RESPAWN: com o GestorRespawn, um drone abatido não é apagado, fica escondido (desligado): também conta como perdido
-            drones.RemoveAll(d => d == null || !d.activeSelf);
+            drones.RemoveAll(d => d == null);
             if (drones.Count < 3)
             {
                 drone = Instantiate(dronePrefab, patrolPoints[0].transform.position, Quaternion.identity);
