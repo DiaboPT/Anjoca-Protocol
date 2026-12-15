@@ -1056,7 +1056,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pickup
   type: 0
-  healAmount: 10
+  healAmount: 40
   balas: 10
   municao: 0
   velocidadeRodar: 0
@@ -1326,7 +1326,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -2766,7 +2766,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -5950,7 +5950,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -6189,7 +6189,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -12713,7 +12713,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -19038,7 +19038,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -23170,7 +23170,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -24198,7 +24198,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -24618,7 +24618,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -25250,7 +25250,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -27238,7 +27238,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -31088,7 +31088,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -33482,7 +33482,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -33833,7 +33833,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -34514,7 +34514,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pickup
   type: 0
-  healAmount: 10
+  healAmount: 40
   balas: 10
   municao: 0
   velocidadeRodar: 0
@@ -36935,7 +36935,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -38550,7 +38550,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -40543,7 +40543,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -41269,7 +41269,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -43779,7 +43779,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pickup
   type: 0
-  healAmount: 10
+  healAmount: 40
   balas: 10
   municao: 0
   velocidadeRodar: 0
@@ -44693,7 +44693,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -46851,7 +46851,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pickup
   type: 0
-  healAmount: 10
+  healAmount: 40
   balas: 10
   municao: 0
   velocidadeRodar: 0
@@ -49415,7 +49415,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pickup
   type: 0
-  healAmount: 10
+  healAmount: 40
   balas: 10
   municao: 0
   velocidadeRodar: 0
@@ -49625,7 +49625,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pickup
   type: 0
-  healAmount: 10
+  healAmount: 40
   balas: 10
   municao: 0
   velocidadeRodar: 0
@@ -50912,13 +50912,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1021717147}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0.3, y: 0.15, z: 1.5}
+  m_LocalRotation: {x: 0.69629383, y: 0.12318665, z: -0.12318661, w: 0.69629383}
+  m_LocalPosition: {x: 0.814, y: 0.15, z: 2.54}
   m_LocalScale: {x: 2.8, y: 2.3, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1065605450}
-  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: -20.066}
 --- !u!114 &1021717149
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51735,7 +51735,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -53059,7 +53059,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -55514,7 +55514,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pickup
   type: 0
-  healAmount: 10
+  healAmount: 40
   balas: 10
   municao: 0
   velocidadeRodar: 0
@@ -58072,7 +58072,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -58770,7 +58770,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pickup
   type: 0
-  healAmount: 10
+  healAmount: 40
   balas: 10
   municao: 0
   velocidadeRodar: 0
@@ -61725,7 +61725,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -62159,7 +62159,7 @@ Transform:
   m_GameObject: {fileID: 1305074140}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.07863909, z: -0, w: 0.9969032}
-  m_LocalPosition: {x: 36.2, y: 1, z: -353.9}
+  m_LocalPosition: {x: 38.03, y: 1, z: -15.49}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -65055,7 +65055,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -68423,7 +68423,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -70492,7 +70492,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -74179,7 +74179,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -76947,7 +76947,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -78015,7 +78015,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -81480,7 +81480,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -86921,7 +86921,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -88887,7 +88887,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -90140,7 +90140,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1867212322}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bab665ca15c0018469f807827b1da78c, type: 3}
   m_Name: 
@@ -90732,7 +90732,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -90971,7 +90971,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -92487,7 +92487,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -93437,7 +93437,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -94851,7 +94851,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -94952,7 +94952,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pickup
   type: 0
-  healAmount: 10
+  healAmount: 40
   balas: 10
   municao: 0
   velocidadeRodar: 0
@@ -98729,7 +98729,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -100123,7 +100123,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -101398,7 +101398,7 @@ Light:
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 716.1972
-  m_Range: 12
+  m_Range: 20
   m_SpotAngle: 160
   m_InnerSpotAngle: 80
   m_CookieSize2D: {x: 0.5, y: 0.5}
