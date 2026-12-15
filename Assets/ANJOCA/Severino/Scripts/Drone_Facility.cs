@@ -22,6 +22,8 @@ public class Drone_Facility : MonoBehaviour
         if (droneScript != null)
         {
             droneScript.walkPoints = patrolPoints.ToArray();
+            droneScript.visionRadius = 25f;
+            droneScript.shootingRadius = 15f;
         }
     }
 
@@ -43,6 +45,8 @@ public class Drone_Facility : MonoBehaviour
                 if (droneScript != null)
                 {
                     droneScript.walkPoints = patrolPoints.ToArray();
+                    droneScript.visionRadius = 25f;
+                    droneScript.shootingRadius = 15f;
                 }
                 droneSpawnTimer = 0f;
             }

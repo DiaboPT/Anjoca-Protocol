@@ -20,6 +20,7 @@ public class AshTreeSpawn : MonoBehaviour
             Vector3 spawn_pos = new Vector3(Random.Range(rMinX + 1f, rMaxX - 1f), 0, Random.Range(rMinZ + 1f, rMaxZ - 1f));
             Instantiate(ash_tree, spawn_pos, Quaternion.identity, parentGroup);
         }
+        CreateColliders(rMinX, rMaxX, rMinZ, rMaxZ);
     }
     void SpawnOuterRing(float sMinX, float sMinZ, float sMaxX, float sMaxZ)
     {
@@ -41,5 +42,15 @@ public class AshTreeSpawn : MonoBehaviour
             float move = Random.Range(1f, 2f);
             x += move;
         }
+    }
+
+    void CreateColliders(float minX, float maxX, float minZ, float maxZ)
+    {
+        BoxCollider box = gameObject.AddComponent<BoxCollider>();
+
+        box.center = new Vector3((minX + maxX) / 2f, 5f, (minZ + maxZ) / 2f);
+        box.center = transform.InverseTransformPoint(box.center);
+
+        box.size = new Vector3(maxX - minX, 10f, maxZ - minZ);
     }
 }
